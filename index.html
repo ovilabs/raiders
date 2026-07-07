@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raiders Nation Bar Registry &mdash; Canada</title>
+<meta name="description" content="Find an official Las Vegas Raiders fan bar near you in Canada, or register your bar as a Raiders Nation home base.">
+
+<link rel="icon" type="image/svg+xml" href="Assets/raiders-logo.svg">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="site-header" id="top">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <img src="Assets/raiders-logo.svg" alt="Las Vegas Raiders logo" class="brand-logo">
+      <span class="brand-text">RAIDERS NATION<br><small>BAR REGISTRY &middot; CANADA</small></span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#map">Find A Bar</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#join">Join The Nation</a>
+      <a href="#register" class="btn btn-outline btn-small">Register My Bar</a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ SECTION 1: HERO ============ -->
+<section class="hero">
+  <div class="hero-media">
+    <img src="Assets/hero.png" alt="Raiders fans packed inside a bar, cheering" loading="eager">
+    <div class="hero-scrim"></div>
+  </div>
+  <div class="hero-content">
+    <p class="eyebrow">Est. Coast to Coast &mdash; Canada</p>
+    <h1>Raiders Nation<br>Bar Registry</h1>
+    <p class="hero-sub">The unofficial home base for finding &mdash; or becoming &mdash; a Raiders bar in Canada. Silver &amp; Black flies from Victoria to Halifax.</p>
+    <div class="hero-actions">
+      <a href="#map" class="btn btn-primary">Find A Raiders Bar</a>
+      <a href="#register" class="btn btn-outline">Register My Bar</a>
+    </div>
+  </div>
+  <a href="#map" class="scroll-cue" aria-label="Scroll to map">
+    <span></span>
+  </a>
+</section>
+
+<!-- ============ SECTION 2: INTERACTIVE MAP ============ -->
+<section class="map-section" id="map">
+  <div class="section-head">
+    <p class="eyebrow">Coast To Coast</p>
+    <h2>Find Your Nearest Chapter</h2>
+    <p class="section-sub">Search by city or province to find a registered Raiders bar near you.</p>
+  </div>
+
+  <div class="search-bar-wrap">
+    <div class="search-bar">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="text" id="barSearch" placeholder="Search city, province, or bar name&hellip;" autocomplete="off">
+      <span class="result-count" id="resultCount"></span>
+    </div>
+  </div>
+
+  <div class="map-layout">
+    <div class="map-canvas-wrap">
+      <div id="barMap" class="map-canvas"></div>
+    </div>
+    <div class="bar-list" id="barList">
+      <!-- cards injected by js/script.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 3: HOW IT WORKS ============ -->
+<section class="how-it-works" id="how-it-works">
+  <div class="section-head">
+    <p class="eyebrow">Simple As A Snap Count</p>
+    <h2>How It Works</h2>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <h3>Search The Map</h3>
+      <p>Drop a pin on your city or type in your postal code to see every registered Raiders bar near you.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <h3>Scout The Bar</h3>
+      <p>Check photos, address, and game-day details before you make the trip across town.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <h3>Show Up &amp; Represent</h3>
+      <p>Throw on the Silver &amp; Black and link up with your local chapter of Raiders Nation.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">04</span>
+      <h3>Grow The Nation</h3>
+      <p>Own or manage a bar? Register it in minutes and welcome fans through your doors.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 4: DUAL CTA ============ -->
+<section class="cta-section" id="join">
+  <div class="cta-inner">
+    <p class="eyebrow">Just Win, Baby</p>
+    <h2>Ready To Represent?</h2>
+    <p class="cta-sub">Whether you're chasing a game-day seat or ready to fly the flag behind your own bar, Raiders Nation Canada has a place for you.</p>
+    <div class="cta-actions">
+      <a href="#map" class="btn btn-primary">I&rsquo;m Looking For A Raiders Bar</a>
+      <a href="#register" class="btn btn-outline" id="becomeBarBtn">I Want To Become A Raiders Bar</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REGISTER MODAL ============ -->
+<div class="modal-overlay" id="registerModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close form">&times;</button>
+    <p class="eyebrow">Join The Registry</p>
+    <h3 id="modalTitle">Register My Bar</h3>
+    <form id="registerForm">
+      <label>Bar Name
+        <input type="text" name="barName" required>
+      </label>
+      <div class="form-row">
+        <label>City
+          <input type="text" name="city" required>
+        </label>
+        <label>Province
+          <input type="text" name="province" required>
+        </label>
+      </div>
+      <label>Contact Email
+        <input type="email" name="email" required>
+      </label>
+      <label>Tell Us About Your Bar
+        <textarea name="message" rows="3" placeholder="Game day specials, capacity, Raiders decor..."></textarea>
+      </label>
+      <button type="submit" class="btn btn-primary btn-full">Submit Bar</button>
+    </form>
+    <div class="modal-success" id="modalSuccess">
+      <h3>You&rsquo;re In, Nation.</h3>
+      <p>Thanks for repping the Silver &amp; Black. Our team will review your bar and reach out shortly.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <a href="#top" class="brand brand-footer">
+      <img src="Assets/raiders-logo.svg" alt="Las Vegas Raiders logo" class="brand-logo">
+      <span class="brand-text">RAIDERS NATION<br><small>BAR REGISTRY &middot; CANADA</small></span>
+    </a>
+    <p class="footer-note">Fan-run registry. Not affiliated with the NFL or the Las Vegas Raiders.</p>
+    <p class="footer-copy">&copy; <span id="year"></span> Raiders Nation Bar Registry Canada. Just Win, Baby.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

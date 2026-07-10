@@ -21,11 +21,11 @@
 
   /* ---------------- Bar data ---------------- */
   var BARS = [
-    { id: 1, name: "Pubblicco Eatery", city: "Ottawa", province: "ON", address: "331 Wellington St. W, Ottawa, ON K1Y 3B6", lat: 45.4125, lng: -75.7150, img: "Assets/bar-pubblicco.jpg", website: "https://www.pubblico1331.com/", tag: "Official Chapter" },
-    { id: 2, name: "Red Zone", city: "Saskatoon", province: "SK", address: "106 Circle Dr, Saskatoon, SK S7L 4L6", lat: 52.1370, lng: -106.6980, img: "Assets/bar-redzone.jpg", website: "https://travelodgesaskatoon.com/Redzone", tag: "Official Chapter" },
-    { id: 3, name: "Sports On Tap", city: "Saskatoon", province: "SK", address: "2606 Lorne Ave, Saskatoon, SK S7J 0S6", lat: 52.1000, lng: -106.6350, img: "Assets/bar-sportsontap.jpg", website: "https://www.sportsontap.ca/", tag: "Official Chapter" },
-    { id: 4, name: "The Wendel Clarks", city: "Saskatoon", province: "SK", address: "125 Circle Dr E, Saskatoon, SK S7K 0T4", lat: 52.1200, lng: -106.5850, img: "Assets/bar-wendelclarks.png", website: "https://wendelclarks.com/", tag: "Official Chapter" },
-    { id: 5, name: "Schuey's Bar and Grill", city: "Etobicoke", province: "ON", address: "1130 Martin Grove Rd, Etobicoke, ON M9W 4W1", lat: 43.7180, lng: -79.5950, img: "Assets/bar-schueys.jpg", website: "https://www.schueys.ca/", tag: "Official Chapter" }
+    { id: 1, name: "Pubblicco Eatery", city: "Ottawa", province: "ON", address: "331 Wellington St. W, Ottawa, ON K1Y 3B6", lat: 45.4125, lng: -75.7150, img: "Assets/bar-pubblicco.jpg", website: "https://www.pubblico1331.com/" },
+    { id: 2, name: "Red Zone", city: "Saskatoon", province: "SK", address: "106 Circle Dr, Saskatoon, SK S7L 4L6", lat: 52.1370, lng: -106.6980, img: "Assets/bar-redzone.jpg", website: "https://travelodgesaskatoon.com/Redzone" },
+    { id: 3, name: "Sports On Tap", city: "Saskatoon", province: "SK", address: "2606 Lorne Ave, Saskatoon, SK S7J 0S6", lat: 52.1000, lng: -106.6350, img: "Assets/bar-sportsontap.jpg", website: "https://www.sportsontap.ca/" },
+    { id: 4, name: "The Wendel Clarks", city: "Saskatoon", province: "SK", address: "125 Circle Dr E, Saskatoon, SK S7K 0T4", lat: 52.1200, lng: -106.5850, img: "Assets/bar-wendelclarks.png", website: "https://wendelclarks.com/" },
+    { id: 5, name: "Schuey's Bar and Grill", city: "Etobicoke", province: "ON", address: "1130 Martin Grove Rd, Etobicoke, ON M9W 4W1", lat: 43.7180, lng: -79.5950, img: "Assets/bar-schueys.jpg", website: "https://www.schueys.ca/" }
   ];
 
   /* ---------------- Map init ---------------- */
@@ -98,7 +98,6 @@
           "<h4>" + bar.name + "</h4>" +
           '<p class="bar-card-loc">' + bar.city + ", " + bar.province + "</p>" +
           '<p class="bar-card-address">' + bar.address + "</p>" +
-          '<span class="bar-tag">' + bar.tag + "</span>" +
           '<a class="bar-card-link" href="' + bar.website + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">Visit Website &rarr;</a>' +
         "</div>" +
       "</div>"
@@ -232,7 +231,7 @@
   try { alreadySeen = localStorage.getItem(NEWSLETTER_SEEN_KEY) === "1"; } catch (e) {}
 
   if (!alreadySeen) {
-    setTimeout(openNewsletterPopup, 10000);
+    setTimeout(openNewsletterPopup, 7000);
   }
 
   newsletterPopupClose.addEventListener("click", closeNewsletterPopup);

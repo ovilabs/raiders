@@ -544,18 +544,6 @@ section {
   margin: 0 0 0.5rem;
 }
 
-.bar-tag {
-  display: inline-block;
-  font-family: var(--font-heading);
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--black);
-  background: var(--silver-bright);
-  padding: 0.2rem 0.55rem;
-  border-radius: 3px;
-}
-
 .bar-card-link {
   display: block;
   margin-top: 0.5rem;

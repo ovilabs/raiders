@@ -21,18 +21,11 @@
 
   /* ---------------- Bar data ---------------- */
   var BARS = [
-    { id: 1, name: "The Black Hole North", city: "Toronto", province: "ON", address: "142 Ossington Ave, Toronto", lat: 43.6459, lng: -79.4197, img: "Assets/bar-1.png", tag: "Est. Chapter" },
-    { id: 2, name: "Silver & Black Tavern", city: "Vancouver", province: "BC", address: "88 W Cordova St, Vancouver", lat: 49.2827, lng: -123.1088, img: "Assets/bar-2.png", tag: "Game Day Specials" },
-    { id: 3, name: "Raider Nation Pub", city: "Calgary", province: "AB", address: "1010 9 Ave SW, Calgary", lat: 51.0447, lng: -114.0719, img: "Assets/bar-3.png", tag: "Est. Chapter" },
-    { id: 4, name: "The Autumn Wind", city: "Montreal", province: "QC", address: "3600 Boul St-Laurent, Montreal", lat: 45.5122, lng: -73.5794, img: "Assets/bar-4.png", tag: "Patio Open" },
-    { id: 5, name: "Just Win Baby Bar & Grill", city: "Ottawa", province: "ON", address: "200 Rideau St, Ottawa", lat: 45.4272, lng: -75.6913, img: "Assets/bar-5.png", tag: "Game Day Specials" },
-    { id: 6, name: "The Oakland Outpost", city: "Edmonton", province: "AB", address: "10426 Jasper Ave, Edmonton", lat: 53.5461, lng: -113.4938, img: "Assets/bar-6.png", tag: "Est. Chapter" },
-    { id: 7, name: "Commitment To Excellence", city: "Winnipeg", province: "MB", address: "436 Main St, Winnipeg", lat: 49.8998, lng: -97.1385, img: "Assets/bar-7.png", tag: "New Chapter" },
-    { id: 8, name: "The Pirate's Den North", city: "Halifax", province: "NS", address: "5744 Spring Garden Rd, Halifax", lat: 44.6423, lng: -63.5798, img: "Assets/bar-8.png", tag: "Est. Chapter" },
-    { id: 9, name: "Nation's Roost", city: "Quebec City", province: "QC", address: "1150 Rue St-Jean, Quebec City", lat: 46.8123, lng: -71.2079, img: "Assets/bar-4.png", tag: "Patio Open" },
-    { id: 10, name: "The Silver Standard", city: "Hamilton", province: "ON", address: "230 King St E, Hamilton", lat: 43.2557, lng: -79.8618, img: "Assets/bar-5.png", tag: "Game Day Specials" },
-    { id: 11, name: "Raider Alley", city: "Victoria", province: "BC", address: "1225 Wharf St, Victoria", lat: 48.4257, lng: -123.3707, img: "Assets/bar-6.png", tag: "New Chapter" },
-    { id: 12, name: "The Black & Silver Saloon", city: "Saskatoon", province: "SK", address: "168 2nd Ave S, Saskatoon", lat: 52.1291, lng: -106.6702, img: "Assets/bar-7.png", tag: "Est. Chapter" }
+    { id: 1, name: "Pubblicco Eatery", city: "Ottawa", province: "ON", address: "331 Wellington St. W, Ottawa, ON K1Y 3B6", lat: 45.4125, lng: -75.7150, img: "Assets/bar-pubblicco.jpg", website: "https://www.pubblico1331.com/", tag: "Official Chapter" },
+    { id: 2, name: "Red Zone", city: "Saskatoon", province: "SK", address: "106 Circle Dr, Saskatoon, SK S7L 4L6", lat: 52.1370, lng: -106.6980, img: "Assets/bar-redzone.jpg", website: "https://travelodgesaskatoon.com/Redzone", tag: "Official Chapter" },
+    { id: 3, name: "Sports On Tap", city: "Saskatoon", province: "SK", address: "2606 Lorne Ave, Saskatoon, SK S7J 0S6", lat: 52.1000, lng: -106.6350, img: "Assets/bar-sportsontap.jpg", website: "https://www.sportsontap.ca/", tag: "Official Chapter" },
+    { id: 4, name: "The Wendel Clarks", city: "Saskatoon", province: "SK", address: "125 Circle Dr E, Saskatoon, SK S7K 0T4", lat: 52.1200, lng: -106.5850, img: "Assets/bar-wendelclarks.png", website: "https://wendelclarks.com/", tag: "Official Chapter" },
+    { id: 5, name: "Schuey's Bar and Grill", city: "Etobicoke", province: "ON", address: "1130 Martin Grove Rd, Etobicoke, ON M9W 4W1", lat: 43.7180, lng: -79.5950, img: "Assets/bar-schueys.jpg", website: "https://www.schueys.ca/", tag: "Official Chapter" }
   ];
 
   /* ---------------- Map init ---------------- */
@@ -67,8 +60,9 @@
     marker.bindPopup(
       '<div class="popup-card">' +
         "<h4>" + bar.name + "</h4>" +
-        "<p>" + bar.address + ", " + bar.province + "</p>" +
+        "<p>" + bar.address + "</p>" +
         '<a href="#" data-focus="' + bar.id + '">View Details &rarr;</a>' +
+        '<a href="' + bar.website + '" target="_blank" rel="noopener">Visit Website &rarr;</a>' +
       "</div>"
     );
     marker.on("popupopen", function () {
@@ -86,6 +80,11 @@
     markers[bar.id] = marker;
   });
 
+  if (BARS.length) {
+    var initialBounds = L.latLngBounds(BARS.map(function (b) { return [b.lat, b.lng]; }));
+    map.fitBounds(initialBounds, { padding: [60, 60], maxZoom: 6 });
+  }
+
   /* ---------------- Render cards ---------------- */
   var barListEl = document.getElementById("barList");
   var resultCountEl = document.getElementById("resultCount");
@@ -100,6 +99,7 @@
           '<p class="bar-card-loc">' + bar.city + ", " + bar.province + "</p>" +
           '<p class="bar-card-address">' + bar.address + "</p>" +
           '<span class="bar-tag">' + bar.tag + "</span>" +
+          '<a class="bar-card-link" href="' + bar.website + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">Visit Website &rarr;</a>' +
         "</div>" +
       "</div>"
     );
@@ -107,7 +107,7 @@
 
   function renderList(list) {
     if (!list.length) {
-      barListEl.innerHTML = '<div class="bar-empty">No Raiders bars match that search.<br>Try a different city or province.</div>';
+      barListEl.innerHTML = '<div class="bar-empty">No Raider Nation bars match that search.<br>Try a different city or province.</div>';
       resultCountEl.textContent = "0 results";
       return;
     }
@@ -135,7 +135,7 @@
     });
 
     if (flyMap) {
-      map.flyTo([bar.lat, bar.lng], 9, { duration: 0.8 });
+      map.flyTo([bar.lat, bar.lng], 11, { duration: 0.8 });
       markers[id].openPopup();
     }
   }
@@ -167,7 +167,7 @@
 
     if (filtered.length) {
       var bounds = L.latLngBounds(filtered.map(function (b) { return [b.lat, b.lng]; }));
-      map.flyToBounds(bounds, { padding: [40, 40], maxZoom: 8, duration: 0.6 });
+      map.flyToBounds(bounds, { padding: [40, 40], maxZoom: 10, duration: 0.6 });
     }
   });
 
@@ -209,4 +209,52 @@
     e.preventDefault();
     modalBox.classList.add("success");
   });
+
+  /* ---------------- Newsletter popup (10s delay) ---------------- */
+  var newsletterPopup = document.getElementById("newsletterPopup");
+  var newsletterPopupClose = document.getElementById("newsletterPopupClose");
+  var newsletterPopupForm = document.getElementById("newsletterPopupForm");
+  var newsletterPopupBox = newsletterPopup.querySelector(".modal");
+  var NEWSLETTER_SEEN_KEY = "raidersNewsletterSeen";
+
+  function openNewsletterPopup() {
+    if (modal.classList.contains("open")) return;
+    newsletterPopup.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeNewsletterPopup() {
+    newsletterPopup.classList.remove("open");
+    document.body.style.overflow = "";
+    try { localStorage.setItem(NEWSLETTER_SEEN_KEY, "1"); } catch (e) {}
+  }
+
+  var alreadySeen = false;
+  try { alreadySeen = localStorage.getItem(NEWSLETTER_SEEN_KEY) === "1"; } catch (e) {}
+
+  if (!alreadySeen) {
+    setTimeout(openNewsletterPopup, 10000);
+  }
+
+  newsletterPopupClose.addEventListener("click", closeNewsletterPopup);
+  newsletterPopup.addEventListener("click", function (e) {
+    if (e.target === newsletterPopup) closeNewsletterPopup();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && newsletterPopup.classList.contains("open")) closeNewsletterPopup();
+  });
+
+  newsletterPopupForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    newsletterPopupBox.classList.add("success");
+    try { localStorage.setItem(NEWSLETTER_SEEN_KEY, "1"); } catch (e) {}
+  });
+
+  /* ---------------- Footer newsletter form ---------------- */
+  var footerNewsletterForm = document.getElementById("footerNewsletterForm");
+  if (footerNewsletterForm) {
+    footerNewsletterForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      footerNewsletterForm.classList.add("success");
+    });
+  }
 })();

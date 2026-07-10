@@ -25,7 +25,7 @@
   <div class="nav-inner">
     <a href="#top" class="brand">
       <img src="Assets/raiders-logo.svg" alt="Las Vegas Raiders logo" class="brand-logo">
-      <span class="brand-text">RAIDERS NATION<br><small>BAR REGISTRY &middot; CANADA</small></span>
+      <span class="brand-text">RAIDER NATION<br><small>BAR REGISTRY &middot; CANADA</small></span>
     </a>
 
     <nav class="main-nav" id="mainNav">
@@ -48,11 +48,11 @@
     <div class="hero-scrim"></div>
   </div>
   <div class="hero-content">
-    <p class="eyebrow">Est. Coast to Coast &mdash; Canada</p>
-    <h1>Raiders Nation<br>Bar Registry</h1>
-    <p class="hero-sub">The unofficial home base for finding &mdash; or becoming &mdash; a Raiders bar in Canada. Silver &amp; Black flies from Victoria to Halifax.</p>
+    <p class="eyebrow">Silver &amp; Black &bull; Coast To Coast</p>
+    <h1>Raiders Nation<br class="force-break"> North</h1>
+    <p class="hero-sub">The unofficial home for finding&mdash;or becoming&mdash;a Raider Nation Bar in Canada. Whether you&rsquo;re looking for your game-day home or ready to build one, this is where Canada&rsquo;s Silver &amp; Black comes together.</p>
     <div class="hero-actions">
-      <a href="#map" class="btn btn-primary">Find A Raiders Bar</a>
+      <a href="#map" class="btn btn-primary">Find A Raider Nation Bar</a>
       <a href="#register" class="btn btn-outline">Register My Bar</a>
     </div>
   </div>
@@ -64,8 +64,7 @@
 <!-- ============ SECTION 2: INTERACTIVE MAP ============ -->
 <section class="map-section" id="map">
   <div class="section-head">
-    <p class="eyebrow">Coast To Coast</p>
-    <h2>Find Your Nearest Chapter</h2>
+    <h2 class="nowrap-lg">Find Your Local Raider Bar</h2>
     <p class="section-sub">Search by city or province to find a registered Raiders bar near you.</p>
   </div>
 
@@ -90,30 +89,29 @@
 <!-- ============ SECTION 3: HOW IT WORKS ============ -->
 <section class="how-it-works" id="how-it-works">
   <div class="section-head">
-    <p class="eyebrow">Simple As A Snap Count</p>
     <h2>How It Works</h2>
   </div>
 
   <div class="steps">
     <div class="step">
       <span class="step-num">01</span>
-      <h3>Search The Map</h3>
-      <p>Drop a pin on your city or type in your postal code to see every registered Raiders bar near you.</p>
+      <h3>Find Your Bar</h3>
+      <p>Search by city or postal code to discover Raider Nation Bars and watch-party locations across Canada.</p>
     </div>
     <div class="step">
       <span class="step-num">02</span>
-      <h3>Scout The Bar</h3>
-      <p>Check photos, address, and game-day details before you make the trip across town.</p>
+      <h3>Pick Your Game Day</h3>
+      <p>Browse photos, amenities and game-day details to find the perfect place to watch.</p>
     </div>
     <div class="step">
       <span class="step-num">03</span>
       <h3>Show Up &amp; Represent</h3>
-      <p>Throw on the Silver &amp; Black and link up with your local chapter of Raiders Nation.</p>
+      <p>Throw on the Silver &amp; Black, meet fellow fans and cheer on the Raiders together.</p>
     </div>
     <div class="step">
       <span class="step-num">04</span>
-      <h3>Grow The Nation</h3>
-      <p>Own or manage a bar? Register it in minutes and welcome fans through your doors.</p>
+      <h3>Become An Official Raider Nation Bar</h3>
+      <p>Register your venue to receive Raider Nation branding, merch, flags and game-day materials that put your bar on the map.</p>
     </div>
   </div>
 </section>
@@ -169,12 +167,42 @@
   <div class="footer-inner">
     <a href="#top" class="brand brand-footer">
       <img src="Assets/raiders-logo.svg" alt="Las Vegas Raiders logo" class="brand-logo">
-      <span class="brand-text">RAIDERS NATION<br><small>BAR REGISTRY &middot; CANADA</small></span>
+      <span class="brand-text">RAIDER NATION<br><small>BAR REGISTRY &middot; CANADA</small></span>
     </a>
+
+    <div class="footer-newsletter">
+      <p class="footer-newsletter-label">Get game-day alerts and new bar announcements.</p>
+      <form id="footerNewsletterForm" class="footer-newsletter-form">
+        <input type="email" name="footerEmail" placeholder="Your email address" required aria-label="Email address">
+        <button type="submit" class="btn btn-outline btn-small">Sign Up</button>
+        <p class="footer-newsletter-success">You&rsquo;re on the list, Nation.</p>
+      </form>
+    </div>
+
     <p class="footer-note">Fan-run registry. Not affiliated with the NFL or the Las Vegas Raiders.</p>
     <p class="footer-copy">&copy; <span id="year"></span> Raiders Nation Bar Registry Canada. Just Win, Baby.</p>
   </div>
 </footer>
+
+<!-- ============ NEWSLETTER POPUP ============ -->
+<div class="modal-overlay" id="newsletterPopup">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="newsletterPopupTitle">
+    <button class="modal-close" id="newsletterPopupClose" aria-label="Close newsletter signup">&times;</button>
+    <p class="eyebrow">Join The Nation</p>
+    <h3 id="newsletterPopupTitle">Never Miss A Game Day</h3>
+    <p class="modal-sub">Get new Raider Nation bar announcements, watch-party alerts and Silver &amp; Black news straight to your inbox.</p>
+    <form id="newsletterPopupForm">
+      <label>Email Address
+        <input type="email" name="popupEmail" required placeholder="you@email.com">
+      </label>
+      <button type="submit" class="btn btn-primary btn-full">Sign Me Up</button>
+    </form>
+    <div class="modal-success">
+      <h3>You&rsquo;re In, Nation.</h3>
+      <p>Keep an eye on your inbox&mdash;game-day updates are coming your way.</p>
+    </div>
+  </div>
+</div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="js/script.js"></script>

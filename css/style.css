@@ -40,6 +40,25 @@ img { max-width: 100%; display: block; }
 
 a { color: inherit; text-decoration: none; }
 
+/* Cross-browser form-control reset (Safari applies heavy default chrome to
+   inputs/selects/buttons that Chrome doesn't; normalize before custom styles). */
+input, textarea, select, button {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 100%;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--white);
+  -webkit-box-shadow: 0 0 0 1000px var(--black-soft) inset;
+  box-shadow: 0 0 0 1000px var(--black-soft) inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
 h1, h2, h3 {
   font-family: var(--font-display);
   text-transform: uppercase;
@@ -136,7 +155,7 @@ section {
 .site-header {
   position: fixed;
   top: 0; left: 0; right: 0;
-  z-index: 100;
+  z-index: 1500;
   background: rgba(8,8,10,0.75);
   backdrop-filter: blur(10px) saturate(120%);
   -webkit-backdrop-filter: blur(10px) saturate(120%);
@@ -232,6 +251,7 @@ section {
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -636,11 +656,12 @@ section {
   position: fixed;
   inset: 0;
   background: rgba(4,4,5,0.8);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 200;
+  z-index: 5000;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease, visibility 0.25s ease;
@@ -695,18 +716,35 @@ section {
   color: var(--silver);
 }
 
-.modal input, .modal textarea {
+.modal input, .modal textarea, .modal select {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
   background: var(--black-soft);
   border: 1px solid var(--line);
   border-radius: 5px;
-  padding: 0.7rem 0.8rem;
+  padding: 0 0.8rem;
   color: var(--white);
   font-family: var(--font-body);
   font-size: 0.95rem;
+  line-height: 42px;
   outline: none;
   resize: vertical;
 }
-.modal input:focus, .modal textarea:focus { border-color: var(--silver-bright); }
+.modal textarea { height: auto; padding: 0.7rem 0.8rem; line-height: 1.5; }
+.modal input:focus, .modal textarea:focus, .modal select:focus { border-color: var(--silver-bright); }
+
+.modal select {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b7b8bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 18px;
+  padding-right: 2.2rem;
+}
+.modal select option { background: var(--black-soft); color: var(--white); }
+.modal select:invalid { color: var(--silver-dim); }
 
 .form-row { display: flex; gap: 1rem; }
 .form-row label { flex: 1; }
